@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Local CC · YouTube</title>
+  <link rel="stylesheet" href="library.css">
+  <script defer src="tracks.js"></script>
+  <script defer src="library.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><img src="icons/48.png" width="36" height="36" alt=""> Local CC <span> / YouTube</span></div>
+      <nav><button id="backup" data-i="export">Export</button><button id="restore" data-i="import">Import</button>
+        <input hidden id="json" type="file" accept=".json"></nav>
+    </header>
+    <h1 data-i="title">Subtitle library</h1>
+    <p data-i="about">Choose a file here or in the YouTube player’s settings. Saved on this device.</p>
+    <form id="pair">
+      <label><span data-i="id">YouTube link or video ID</span>
+      <input id="url" required autocomplete="off" placeholder="youtube.com/watch?v=…" spellcheck="false"></label>
+      <label><span data-i="file">SRT or WebVTT</span>
+      <input type="file" id="file" required accept=".srt,.vtt"></label>
+      <button class="primary" data-i="save">Save</button>
+    </form>
+    <label class="pref"><input id="auto" type="checkbox" checked><span data-i="auto">Select the saved track when opening a video</span></label>
+    <div id="msg" role="status" aria-live="polite"></div>
+    <div class="tools"><h2><span data-i="videos">Videos</span> <b id="num">0</b></h2>
+      <input id="search" type="search" placeholder="Search files or IDs" aria-label="Search files or IDs"></div>
+    <ul id="rows"></ul>
+    <p id="empty"></p>
+    <footer data-i="foot">One track per video. Export a backup before uninstalling. Refresh open tabs after removing a track.</footer>
+  </main>
+</body>
+</html>
